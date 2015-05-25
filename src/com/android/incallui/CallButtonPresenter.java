@@ -18,6 +18,7 @@ package com.android.incallui;
 
 import android.app.AlertDialog;
 import android.content.Context;
+import android.net.Uri;
 import android.telecom.AudioState;
 import android.telecom.InCallService.VideoCall;
 import android.telecom.PhoneCapabilities;
@@ -396,6 +397,14 @@ public class CallButtonPresenter extends Presenter<CallButtonPresenter.CallButto
         return activeCallCanMerge && backgroundCallCanMerge;
     }
 
+    private static boolean isEmergencyCall(Call call) {
+        final Uri handle = call.getHandle();
+        if (handle == null) {
+           return false;
+        }
+        return PhoneNumberUtils.isEmergencyNumber(handle.getSchemeSpecificPart());
+      }
+
     private void updateVoiceCallButtons(Call call) {
         Log.v(this, "Showing buttons for voice call.");
         final CallButtonUi ui = getUi();
@@ -431,8 +440,8 @@ public class CallButtonPresenter extends Presenter<CallButtonPresenter.CallButto
         ui.showChangeToVideoButton(canVideoCall);
 
         final boolean showMergeOption = canShowMergeOption();
-        final boolean showAddCallOption = canAdd;
-        final boolean showAddParticipantOption = call.can(PhoneCapabilities.ADD_PARTICIPANT);
+        final boolean showAddCallOption = canAdd && !isEmergencyCall(call);
+        final boolean showAddParticipantOption = call.can(PhoneCapabilities.ADD_PARTICIPANT) && !isEmergencyCall(call);
         final boolean showManageVideoCallConferenceOption = call.can(
             PhoneCapabilities.MANAGE_CONFERENCE) && CallUtils.isVideoCall(call);
 
