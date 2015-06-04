@@ -416,4 +416,10 @@ public class AnswerFragment extends BaseFragment<AnswerPresenter, AnswerPresente
             }
         }
     }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        dismissPendingDialogues();
+    }
 }
