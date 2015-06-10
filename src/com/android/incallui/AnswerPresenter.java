@@ -89,7 +89,9 @@ public class AnswerPresenter extends Presenter<AnswerPresenter.AnswerUi>
 
     @Override
     public void onDisconnect(Call call) {
-        // no-op
+        if (getUi() != null) {
+            getUi().dismissPendingDialogues();
+        }
     }
 
     @Override
@@ -362,6 +364,7 @@ public class AnswerPresenter extends Presenter<AnswerPresenter.AnswerUi>
     }
 
     interface AnswerUi extends Ui {
+        public void dismissPendingDialogues();
         public void showAnswerUi(boolean show);
         public void showTargets(int targetSet);
         public void showMessageDialog();

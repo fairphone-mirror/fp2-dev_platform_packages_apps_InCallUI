@@ -277,6 +277,7 @@ public class AnswerFragment extends BaseFragment<AnswerPresenter, AnswerPresente
        }
     }
 
+    @Override
     public void dismissPendingDialogues() {
         if (isCannedResponsePopupShowing()) {
             dismissCannedResponsePopup();
