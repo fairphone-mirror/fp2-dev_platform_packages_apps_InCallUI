@@ -740,7 +740,7 @@ public class InCallActivity extends Activity {
         if (!isFinishing() && !TextUtils.isEmpty(disconnectCause.getDescription())
                 && (disconnectCause.getCode() == DisconnectCause.ERROR ||
                         disconnectCause.getCode() == DisconnectCause.RESTRICTED)) {
-            // showErrorDialog(disconnectCause.getDescription());
+             showErrorDialog(disconnectCause.getDescription());
         }
     }
 
