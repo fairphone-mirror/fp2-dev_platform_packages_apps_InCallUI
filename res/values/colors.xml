@@ -51,7 +51,7 @@
     <color name="incall_dialpad_background_pressed">#ccaaaaaa</color>
 
     <color name="button_background_color">@color/incall_background_color</color>
-    <color name="button_selected_color">@color/dialer_theme_color_dark</color>
+    <color name="button_selected_color">#2186b3</color>
     <!-- 70% opacity, white. -->
     <color name="button_default_color">#b3ffffff</color>
     <!-- 20% opacity, white. -->
@@ -75,5 +75,5 @@
     <color name="glowpad_incoming_widget_background_tint">#ffffff</color>
 
     <!-- 20% opacity, theme color. -->
-    <color name="incall_dialpad_touch_tint">#330288d1</color>
+    <color name="incall_dialpad_touch_tint">#332aa8e0</color>
 </resources>

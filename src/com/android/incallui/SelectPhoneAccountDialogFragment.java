@@ -90,7 +90,7 @@ public class SelectPhoneAccountDialogFragment extends DialogFragment {
                 R.layout.select_account_list_item,
                 mAccountHandles);
 
-        return builder.setTitle(R.string.select_account_dialog_title)
+        return builder.setTitle(builder.getContext().getResources().getString(R.string.select_account_dialog_title).toUpperCase())
                 .setAdapter(selectAccountListAdapter, selectionListener)
                 .create();
     }

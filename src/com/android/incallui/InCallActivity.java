@@ -574,7 +574,7 @@ public class InCallActivity extends Activity {
 
             Call pendingAccountSelectionCall = CallList.getInstance().getWaitingForAccountCall();
             if (pendingAccountSelectionCall != null) {
-                mCallCardFragment.setVisible(false);
+                mCallCardFragment.setVisible(true);
                 Bundle extras = pendingAccountSelectionCall
                         .getTelecommCall().getDetails().getExtras();
 

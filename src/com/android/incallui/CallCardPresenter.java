@@ -21,9 +21,13 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.graphics.Color;
 import android.telecom.DisconnectCause;
 import android.telecom.PhoneCapabilities;
 import android.telecom.PhoneAccount;
@@ -32,6 +36,8 @@ import android.telecom.StatusHints;
 import android.telecom.TelecomManager;
 import android.telecom.VideoProfile;
 import android.telephony.PhoneNumberUtils;
+import android.telephony.SubscriptionInfo;
+import android.telephony.SubscriptionManager;
 import android.telephony.TelephonyManager;
 import android.text.TextUtils;
 import android.text.format.DateUtils;
@@ -525,6 +531,14 @@ public class CallCardPresenter extends Presenter<CallCardPresenter.CallCardUi>
                     mPrimaryContactInfo.label,
                     mPrimaryContactInfo.photo,
                     mPrimaryContactInfo.isSipCall);
+            int sub_id = mPrimary.getSubId();
+            if (sub_id != SubscriptionManager.INVALID_SUBSCRIPTION_ID) {
+                SubscriptionManager sm = android.telephony.SubscriptionManager.from(mContext);
+                SubscriptionInfo si = sm.getActiveSubscriptionInfo(sub_id);
+                int bg_color = si.getIconTint();
+                Log.wtf(TAG , "£ bg color "+Color.alpha(bg_color)+","+Color.red(bg_color)+","+Color.green(bg_color)+","+Color.blue(bg_color));
+                ui.setPrimaryBackground(bg_color);
+           }
         } else {
             // Clear the primary display info.
             ui.setPrimary(null, null, false, null, null, false);
@@ -665,6 +679,18 @@ public class CallCardPresenter extends Presenter<CallCardPresenter.CallCardUi>
             return mContext.getResources().getDrawable(R.drawable.ic_hd_audio);
         }
 
+	int sub_id = mPrimary.getSubId();
+        if (sub_id != SubscriptionManager.INVALID_SUBSCRIPTION_ID) {
+            SubscriptionManager sm = android.telephony.SubscriptionManager.from(mContext);
+            SubscriptionInfo si = sm.getActiveSubscriptionInfo(sub_id);
+            final int[] slot_icons = {R.drawable.sim_1_inverted,R.drawable.sim_2_inverted};
+            int idx = si.getSimSlotIndex();
+            if (idx >= 0 && idx < slot_icons.length) {
+                Drawable d = mContext.getResources().getDrawable(slot_icons[idx], null);
+                return d;
+            }
+        }
+
         return null;
     }
 
@@ -782,6 +808,7 @@ public class CallCardPresenter extends Presenter<CallCardPresenter.CallCardUi>
                 Drawable connectionIcon, String gatewayNumber);
         void setPrimaryCallElapsedTime(boolean show, String duration);
         void setPrimaryName(String name, boolean nameIsNumber);
+        void setPrimaryBackground(int color);
         void setPrimaryImage(Drawable image);
         void setPrimaryPhoneNumber(String phoneNumber);
         void setPrimaryLabel(String label);

@@ -384,6 +384,13 @@ public class CallCardFragment extends BaseFragment<CallCardPresenter, CallCardPr
         }
     }
 
+    
+    @Override
+    public void setPrimaryBackground(int color) {
+        mPrimaryCallCardContainer.setBackgroundColor(color);
+        mPrimaryCallCardContainer.findViewById(R.id.bottomButtonsInner).setBackgroundColor(color);
+    }
+
     @Override
     public void setPrimaryImage(Drawable image) {
         if (image != null) {
