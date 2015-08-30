@@ -47,6 +47,8 @@ public class SelectPhoneAccountDialogFragment extends DialogFragment {
     private boolean mIsSelected;
     private TelecomManager mTelecomManager;
 
+    public SelectPhoneAccountDialogFragment () {}
+
     /**
      * Shows the account selection dialog.
      * This is the preferred way to show this dialog.
