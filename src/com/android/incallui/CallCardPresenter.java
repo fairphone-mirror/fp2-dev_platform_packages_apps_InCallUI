@@ -535,10 +535,14 @@ public class CallCardPresenter extends Presenter<CallCardPresenter.CallCardUi>
             if (sub_id != SubscriptionManager.INVALID_SUBSCRIPTION_ID) {
                 SubscriptionManager sm = android.telephony.SubscriptionManager.from(mContext);
                 SubscriptionInfo si = sm.getActiveSubscriptionInfo(sub_id);
-                int bg_color = si.getIconTint();
-                Log.wtf(TAG , "£ bg color "+Color.alpha(bg_color)+","+Color.red(bg_color)+","+Color.green(bg_color)+","+Color.blue(bg_color));
-                ui.setPrimaryBackground(bg_color);
-           }
+                if(si != null){
+                     int bg_color = si.getIconTint();
+                     Log.wtf(TAG , "£ bg color "+Color.alpha(bg_color)+","+Color.red(bg_color)+","+Color.green(bg_color)+","+Color.blue(bg_color));
+                     ui.setPrimaryBackground(bg_color);
+                }else{
+                     ui.setPrimary(null, null, false, null, null, false);
+                }
+            }
         } else {
             // Clear the primary display info.
             ui.setPrimary(null, null, false, null, null, false);
@@ -684,10 +688,12 @@ public class CallCardPresenter extends Presenter<CallCardPresenter.CallCardUi>
             SubscriptionManager sm = android.telephony.SubscriptionManager.from(mContext);
             SubscriptionInfo si = sm.getActiveSubscriptionInfo(sub_id);
             final int[] slot_icons = {R.drawable.sim_1_inverted,R.drawable.sim_2_inverted};
-            int idx = si.getSimSlotIndex();
-            if (idx >= 0 && idx < slot_icons.length) {
-                Drawable d = mContext.getResources().getDrawable(slot_icons[idx], null);
-                return d;
+            if(si != null){
+                 int idx = si.getSimSlotIndex();
+                 if (idx >= 0 && idx < slot_icons.length) {
+                     Drawable d = mContext.getResources().getDrawable(slot_icons[idx], null);
+                     return d;
+                 }
             }
         }
 
