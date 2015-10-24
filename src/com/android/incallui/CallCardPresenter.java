@@ -540,7 +540,7 @@ public class CallCardPresenter extends Presenter<CallCardPresenter.CallCardUi>
                      Log.wtf(TAG , "£ bg color "+Color.alpha(bg_color)+","+Color.red(bg_color)+","+Color.green(bg_color)+","+Color.blue(bg_color));
                      ui.setPrimaryBackground(bg_color);
                 }else{
-                     ui.setPrimary(null, null, false, null, null, false);
+                     //ui.setPrimary(null, null, false, null, null, false);
                 }
             }
         } else {
