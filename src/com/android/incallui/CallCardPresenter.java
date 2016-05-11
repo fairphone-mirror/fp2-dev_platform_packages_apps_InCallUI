@@ -537,7 +537,7 @@ public class CallCardPresenter extends Presenter<CallCardPresenter.CallCardUi>
                 SubscriptionInfo si = sm.getActiveSubscriptionInfo(sub_id);
                 if(si != null){
                      int bg_color = si.getIconTint();
-                     Log.wtf(TAG , "£ bg color "+Color.alpha(bg_color)+","+Color.red(bg_color)+","+Color.green(bg_color)+","+Color.blue(bg_color));
+                     Log.d(TAG , "£ bg color "+Color.alpha(bg_color)+","+Color.red(bg_color)+","+Color.green(bg_color)+","+Color.blue(bg_color));
                      ui.setPrimaryBackground(bg_color);
                 }else{
                      //ui.setPrimary(null, null, false, null, null, false);
